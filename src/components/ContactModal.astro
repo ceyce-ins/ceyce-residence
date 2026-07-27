@@ -1,0 +1,116 @@
+---
+import { MapPin, Navigation, Phone, PhoneCall, X } from '@lucide/astro';
+import { site } from '../data/site';
+
+const phone = site.phone.replace(/[^+\d]/g, '');
+const landline = site.landline.replace(/[^+\d]/g, '');
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${site.coordinates.lat},${site.coordinates.lng}`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.coordinates.lat},${site.coordinates.lng}`;
+---
+
+<dialog
+  class="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl overflow-y-auto rounded-2xl bg-paper p-0 text-ink shadow-[0_30px_100px_rgba(8,47,82,.35)] backdrop:bg-ink/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:rounded-3xl"
+  aria-labelledby="contact-modal-title"
+  data-contact-dialog
+>
+  <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl">
+    <div class="bg-gradient-to-br from-ink via-ocean to-sage px-5 pt-7 pb-6 text-white sm:px-8 sm:py-8">
+      <button
+        type="button"
+        class="absolute top-4 right-4 grid size-10 place-items-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white hover:text-ink sm:top-5 sm:right-5 sm:size-11"
+        aria-label="İletişim penceresini kapat"
+        data-contact-close
+      >
+        <X size={21} stroke-width={2.25} aria-hidden="true" />
+      </button>
+      <p class="eyebrow text-rust">İletişim</p>
+      <h2 id="contact-modal-title" class="display mt-3 max-w-xl pr-10 text-3xl sm:mt-4 sm:pr-14 sm:text-5xl">
+        Size nasıl yardımcı olabiliriz?
+      </h2>
+      <p class="mt-3 max-w-xl text-sm leading-6 text-white/70 sm:mt-4 sm:text-base sm:leading-7">
+        Bilgi ve rezervasyon için bizi arayabilir veya konumumuzu haritada açabilirsiniz.
+      </p>
+    </div>
+
+    <div class="grid gap-3 p-4 sm:grid-cols-2 sm:gap-4 sm:p-7">
+      <article class="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex items-start gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-rust/10 text-rust">
+            <PhoneCall size={20} stroke-width={2.25} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="eyebrow text-ink/45">Cep telefonu</p>
+            <p class="mt-2 font-semibold">{site.phone}</p>
+          </div>
+        </div>
+        <a href={`tel:${phone}`} class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-rust px-5 py-3 text-sm font-bold text-white transition hover:bg-ocean">
+          <PhoneCall size={18} stroke-width={2.25} aria-hidden="true" /> Hemen ara
+        </a>
+      </article>
+
+      <article class="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex items-start gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ocean/10 text-ocean">
+            <Phone size={20} stroke-width={2.25} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="eyebrow text-ink/45">Sabit hat / Faks</p>
+            <p class="mt-2 font-semibold">{site.landline}</p>
+          </div>
+        </div>
+        <a href={`tel:${landline}`} class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-ink">
+          <Phone size={18} stroke-width={2.25} aria-hidden="true" /> Sabit hattı ara
+        </a>
+      </article>
+
+      <article class="col-span-full rounded-2xl border border-ink/10 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex items-start gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-sage/15 text-ocean">
+            <MapPin size={20} stroke-width={2.25} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="eyebrow text-ink/45">Adres ve konum</p>
+            <p class="mt-2 max-w-lg font-semibold leading-7">{site.address}</p>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href={mapUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-ocean/20 bg-ocean/5 px-5 py-3 text-sm font-bold text-ocean transition hover:bg-ocean hover:text-white">
+            <MapPin size={18} stroke-width={2.25} aria-hidden="true" /> Haritada aç
+          </a>
+          <a href={directionsUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-ocean">
+            <Navigation size={18} stroke-width={2.25} aria-hidden="true" /> Yol tarifi al
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const contactDialog = document.querySelector<HTMLDialogElement>('[data-contact-dialog]');
+  let contactOpener: HTMLElement | null = null;
+
+  document.querySelectorAll<HTMLElement>('[data-contact-open]').forEach(opener => {
+    opener.addEventListener('click', event => {
+      event.preventDefault();
+      if (!contactDialog) return;
+      contactOpener = opener;
+      contactDialog.showModal();
+      queueMicrotask(() => document.body.classList.add('overflow-hidden'));
+    });
+  });
+
+  contactDialog?.querySelector<HTMLElement>('[data-contact-close]')?.addEventListener('click', () => {
+    contactDialog.close();
+  });
+
+  contactDialog?.addEventListener('click', event => {
+    if (event.target === contactDialog) contactDialog.close();
+  });
+
+  contactDialog?.addEventListener('close', () => {
+    document.body.classList.remove('overflow-hidden');
+    contactOpener?.focus();
+  });
+</script>

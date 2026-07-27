@@ -1,0 +1,29 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryOverview from '../components/CategoryOverview.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import { pages } from '../data/site';
+import singleRoomImage from '../assets/gallery/1-kisilik-oda/01.jpg';
+import doubleRoomImage from '../assets/gallery/2-kisilik-oda/01.jpg';
+
+const imageBySlug: Record<string, ImageMetadata> = {
+  'tek-kisilik-odalar': singleRoomImage,
+  '2-kisilik-odalar': doubleRoomImage,
+};
+
+const items = pages
+  .filter(page => page.group === 'Odalar')
+  .map(page => ({ ...page, intro: page.intro ?? page.description, image: imageBySlug[page.slug] }));
+---
+
+<BaseLayout title="Odalar" description="Ceyce Residence 1 ve 2 kişilik oda seçeneklerini, donanımlarını ve görsellerini inceleyin.">
+  <CategoryOverview
+    eyebrow="Oda seçenekleri"
+    title="Odalar"
+    description="Sakin, düzenli ve konforlu bir yaşam için hazırlanan 1 ve 2 kişilik oda seçeneklerimizi karşılaştırın."
+    sectionTitle="Oda seçeneklerimiz"
+    items={items}
+  />
+  <ContactStrip />
+</BaseLayout>

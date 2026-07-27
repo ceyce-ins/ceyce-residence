@@ -1,0 +1,5 @@
+---
+import { site } from '../data/site';
+import { PhoneCall } from '@lucide/astro';
+---
+<section class="relative overflow-hidden bg-gradient-to-r from-ink via-ocean to-sage text-white before:absolute before:-top-32 before:right-[8%] before:size-72 before:rounded-full before:border before:border-white/15"><div class="container-site relative flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center lg:py-20"><div><p class="eyebrow text-white/65">Bilgi ve rezervasyon</p><h2 class="display mt-3 max-w-3xl text-4xl sm:text-5xl">Yeni evinizi birlikte keşfedelim.</h2></div><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} class="inline-flex shrink-0 items-center gap-5 rounded-full bg-rust py-3 pr-3 pl-6 text-sm font-bold text-white shadow-xl transition hover:-translate-y-1 hover:bg-ocean">Bizi arayın <span class="grid size-11 place-items-center rounded-full bg-white/20"><PhoneCall size={20} stroke-width={2.25} aria-hidden="true" /></span></a></div></section>

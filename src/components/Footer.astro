@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import { navigation, site } from '../data/site';
+const year = new Date().getFullYear();
+const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.coordinates.lat},${site.coordinates.lng}`;
+---
+<footer class="bg-ink text-white">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.2fr_.8fr_.8fr] lg:py-24">
+    <div>
+      <Logo light />
+      <p class="mt-6 max-w-md text-sm leading-7 text-white/60">Ceyce Residence, 2014 yılından bu yana Ceyce İnşaat’ın kalite anlayışıyla Söke’de güvenli, konforlu ve düzenli bir yaşam sunmaktadır. Söke İşletme Fakültesi’ne yalnızca 100 metre mesafedeki merkezi konumuyla modern yaşamın ihtiyaçlarına cevap verir.</p>
+      <p class="mt-4 max-w-md text-sm font-semibold leading-7 text-white/85">Ceyce Residence — Söke’de güvenli ve konforlu yaşamın adresi.</p>
+    </div>
+    <div><p class="eyebrow text-sage">Bize ulaşın</p><div class="mt-5 grid gap-3 text-sm"><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} class="transition hover:text-rust">{site.phone}</a><a href={`tel:${site.landline.replace(/[^+\d]/g, '')}`} class="transition hover:text-rust">{site.landline}</a><a href={mapUrl} target="_blank" rel="noreferrer" class="max-w-xs leading-6 transition hover:text-rust">{site.address}</a></div></div>
+    <nav aria-label="Alt menü">
+      <p class="eyebrow text-sage">Hızlı Bağlantılar</p>
+      <div class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        {navigation.map(item => item.href === '#iletisim'
+          ? <button type="button" class="text-left transition hover:text-rust" data-contact-open>{item.label}</button>
+          : <a href={item.href} class="transition hover:text-rust">{item.label}</a>)}
+      </div>
+    </nav>
+  </div>
+  <div class="container-site flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/35 sm:flex-row sm:justify-between"><p>© {year} Ceyce Residence. Tüm hakları saklıdır.</p><p>Söke, Aydın</p></div>
+</footer>

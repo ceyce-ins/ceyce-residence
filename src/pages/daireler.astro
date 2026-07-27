@@ -1,0 +1,33 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryOverview from '../components/CategoryOverview.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import { pages } from '../data/site';
+import twoPersonImage from '../assets/gallery/2-kisilik-daire/01.jpg';
+import threePersonImage from '../assets/gallery/3-kisilik-daire/01.jpg';
+import fourPersonImage from '../assets/gallery/4-kisilik-daire/01.jpg';
+import accessibleImage from '../assets/gallery/engelli-dairesi/01.jpg';
+
+const imageBySlug: Record<string, ImageMetadata> = {
+  '2-kisilik-daireler': twoPersonImage,
+  '3-kisilik-daireler': threePersonImage,
+  '4-kisilik-daireler': fourPersonImage,
+  'engelli-dairesi': accessibleImage,
+};
+
+const items = pages
+  .filter(page => page.group === 'Daireler')
+  .map(page => ({ ...page, intro: page.intro ?? page.description, image: imageBySlug[page.slug] }));
+---
+
+<BaseLayout title="Daireler" description="Ceyce Residence 2, 3 ve 4 kişilik daire seçenekleri ile erişilebilir engelli dairesini inceleyin.">
+  <CategoryOverview
+    eyebrow="Yaşam seçenekleri"
+    title="Daireler"
+    description="Farklı yaşam düzenlerine uygun daire seçeneklerimizi inceleyin; plan, donanım ve görseller üzerinden size uygun yaşam alanını keşfedin."
+    sectionTitle="Daire seçeneklerimiz"
+    items={items}
+  />
+  <ContactStrip />
+</BaseLayout>

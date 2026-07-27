@@ -1,0 +1,276 @@
+---
+import { Picture } from 'astro:assets';
+import { ChevronLeft, ChevronRight, PhoneCall } from '@lucide/astro';
+import { site } from '../data/site';
+import slider01 from '../assets/slider/01.png';
+import slider03 from '../assets/slider/03.png';
+import slider04 from '../assets/slider/04.png';
+import slider05 from '../assets/slider/05.png';
+import slider06 from '../assets/slider/06.png';
+
+const slides = [
+  {
+    image: slider01,
+    alt: 'Ceyce Residence tanıtım görseli 01',
+    eyebrow: 'Güvenli ve Konforlu Eviniz',
+    title: 'Huzurlu ve Güvenli bir yaşam alanı sunuyoruz',
+  },
+  {
+    image: slider03,
+    alt: 'Ceyce Residence tanıtım görseli 03',
+    eyebrow: 'Söke · Aydın',
+    title: 'Kendinizi evinizde hissedeceğiniz bir yaşam',
+  },
+  {
+    image: slider04,
+    alt: 'Ceyce Residence tanıtım görseli 04',
+    eyebrow: 'Modern yaşam alanları',
+    title: 'Günlük yaşamın her anında konfor',
+  },
+  {
+    image: slider05,
+    alt: 'Ceyce Residence tanıtım görseli 05',
+    eyebrow: 'Güvenli ve düzenli yaşam',
+    title: 'Kendinize ait huzurlu bir alan',
+  },
+  {
+    image: slider06,
+    alt: 'Ceyce Residence tanıtım görseli 06',
+    eyebrow: 'Söke İşletme Fakültesi’ne 100 metre',
+    title: 'Üniversite yaşamının yanı başında',
+  },
+];
+
+const phone = site.phone.replace(/[^+\d]/g, '');
+---
+
+<section
+  class="relative h-[100svh] min-h-[42rem] overflow-hidden bg-ink text-white"
+  aria-roledescription="carousel"
+  aria-label="Ceyce Residence tanıtım görselleri"
+  data-slider
+>
+  <div class="absolute inset-0" aria-live="off">
+    {slides.map((slide, index) => (
+      <article
+        class:list={['hero-slide absolute inset-0', index === 0 && 'is-active']}
+        data-slide
+        aria-hidden={index !== 0}
+        inert={index !== 0 ? true : undefined}
+      >
+        <Picture
+          src={slide.image}
+          alt={slide.alt}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[480, 640, 960, 1280, 1672]}
+          sizes="100vw"
+          quality={45}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          pictureAttributes={{ class: 'contents' }}
+          class="hero-slide-image h-full w-full object-cover"
+        />
+
+        <div class="hero-veil pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+        <div class="container-site absolute inset-x-0 bottom-[18%] z-10 sm:px-20 lg:px-24">
+          <div class="hero-copy max-w-5xl">
+            <p class="eyebrow mb-6 flex items-center gap-4 text-white/70" style="--copy-delay: 180ms">
+              <span class="h-px w-10 bg-rust" aria-hidden="true"></span>{slide.eyebrow}
+            </p>
+            {index === 0 ? (
+              <h1 class="display text-5xl leading-[.93] font-medium text-balance sm:text-7xl lg:text-[6.5rem]" style="--copy-delay: 260ms">{slide.title}</h1>
+            ) : (
+              <h2 class="display text-5xl leading-[.93] font-medium text-balance sm:text-7xl lg:text-[6.5rem]" style="--copy-delay: 260ms">{slide.title}</h2>
+            )}
+            <a href={`tel:${phone}`} class="mt-9 inline-flex items-center gap-4 rounded-full bg-rust py-3 pr-3 pl-6 text-xs font-bold uppercase tracking-[.16em] text-white shadow-[0_16px_40px_rgba(231,129,35,.28)] transition hover:-translate-y-1 hover:bg-ocean" style="--copy-delay: 360ms">
+              Bizi Arayın
+              <span class="grid size-11 place-items-center rounded-full bg-white/20 transition duration-300"><PhoneCall size={20} stroke-width={2.25} aria-hidden="true" /></span>
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-3 sm:contents">
+    <button type="button" class="hero-control grid size-12 place-items-center rounded-full border border-white/40 backdrop-blur-sm sm:absolute sm:top-1/2 sm:left-8 sm:z-20 sm:-mt-6" data-prev aria-label="Önceki görsel"><ChevronLeft size={25} stroke-width={2.25} aria-hidden="true" /></button>
+    <button type="button" class="hero-control grid size-12 place-items-center rounded-full border border-white/40 backdrop-blur-sm sm:absolute sm:top-1/2 sm:right-8 sm:z-20 sm:-mt-6" data-next aria-label="Sonraki görsel"><ChevronRight size={25} stroke-width={2.25} aria-hidden="true" /></button>
+  </div>
+</section>
+
+<script>
+  class HeroSlider {
+    root: HTMLElement;
+    slides: HTMLElement[];
+    current: HTMLElement;
+    index = 0;
+    timer?: number;
+    startX = 0;
+    duration = 7000;
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      this.slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+      this.current = this.slides[0];
+
+      root.querySelector('[data-prev]')?.addEventListener('click', () => this.go(this.index - 1, true));
+      root.querySelector('[data-next]')?.addEventListener('click', () => this.go(this.index + 1, true));
+
+      root.addEventListener('focusin', () => this.stop());
+      root.addEventListener('focusout', () => queueMicrotask(() => {
+        if (!root.contains(document.activeElement)) this.play();
+      }));
+      root.addEventListener('pointerenter', () => this.stop());
+      root.addEventListener('pointerleave', () => this.play());
+      root.addEventListener('touchstart', event => {
+        this.startX = event.touches[0].clientX;
+      }, { passive: true });
+      root.addEventListener('touchend', event => {
+        const difference = event.changedTouches[0].clientX - this.startX;
+        if (Math.abs(difference) > 50) this.go(this.index + (difference < 0 ? 1 : -1), true);
+      }, { passive: true });
+      root.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') this.go(this.index - 1, true);
+        if (event.key === 'ArrowRight') this.go(this.index + 1, true);
+      });
+      document.addEventListener('visibilitychange', () => document.hidden ? this.stop() : this.play());
+
+      this.play();
+    }
+
+    go(requestedIndex: number, restart = false) {
+      const nextIndex = (requestedIndex + this.slides.length) % this.slides.length;
+      if (nextIndex === this.index) return;
+
+      this.root.classList.add('has-transitioned');
+      this.index = nextIndex;
+
+      this.slides.forEach((slide, index) => {
+        const active = index === this.index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.toggleAttribute('inert', !active);
+        if (active) this.current = slide;
+      });
+
+      if (restart) {
+        this.stop();
+        this.play();
+      }
+    }
+
+    play() {
+      this.stop();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+      this.timer = window.setInterval(() => this.go(this.index + 1), this.duration);
+    }
+
+    stop() {
+      if (this.timer) window.clearInterval(this.timer);
+      this.timer = undefined;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach(root => new HeroSlider(root));
+</script>
+
+<style>
+  .hero-slide {
+    z-index: 0;
+    visibility: hidden;
+    opacity: 1;
+    pointer-events: none;
+    transition: visibility 0s linear 750ms;
+  }
+
+  .hero-slide.is-active {
+    z-index: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  [data-slider].has-transitioned .hero-slide.is-active {
+    animation: slide-crossfade 750ms cubic-bezier(.25, .7, .25, 1) both;
+  }
+
+  .hero-slide-image {
+    transform: scale(1.055);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .hero-slide.is-active .hero-slide-image {
+    animation: image-settle 7s cubic-bezier(.16, .72, .2, 1) both;
+  }
+
+  .hero-veil {
+    z-index: 2;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 28%),
+      linear-gradient(90deg, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .18) 54%, transparent 86%),
+      linear-gradient(to top, rgb(0 0 0 / .62), transparent 38%);
+  }
+
+  .hero-copy > * {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+
+  .hero-slide.is-active .hero-copy > * {
+    animation: copy-enter 750ms var(--copy-delay, 180ms) cubic-bezier(.16, .72, .2, 1) both;
+  }
+
+  .hero-control {
+    transition: transform 300ms ease, color 300ms ease, background-color 300ms ease;
+  }
+
+  .hero-control:hover {
+    transform: translateY(-3px);
+    color: var(--color-ink);
+    background: var(--color-rust);
+  }
+
+  @keyframes slide-crossfade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes image-settle {
+    from { transform: scale(1.055) translate3d(1%, 0, 0); }
+    to { transform: scale(1.01) translate3d(0, 0, 0); }
+  }
+
+  @keyframes copy-enter {
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @media (max-width: 640px) {
+    .hero-slide-image { transform: scale(1.035); }
+    .hero-slide.is-active .hero-slide-image { animation-name: image-settle-mobile; }
+    .hero-veil {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 27%),
+        linear-gradient(90deg, rgb(0 0 0 / .68), rgb(0 0 0 / .12) 90%),
+        linear-gradient(to top, rgb(0 0 0 / .66), transparent 42%);
+    }
+  }
+
+  @keyframes image-settle-mobile {
+    from { transform: scale(1.035); }
+    to { transform: scale(1.005); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide.is-active,
+    .hero-slide.is-active .hero-slide-image,
+    .hero-slide.is-active .hero-copy > * {
+      animation: none;
+    }
+
+    .hero-slide-image { transform: none; }
+    .hero-copy > * { opacity: 1; transform: none; }
+  }
+</style>
