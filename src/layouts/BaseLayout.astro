@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import ContactModal from '../components/ContactModal.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string; image?: string; noindex?: boolean; }
@@ -14,7 +15,7 @@ const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${ti
 const isHome = Astro.url.pathname === '/';
 const schema = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name,
-  url: site.url, telephone: site.phone, email: site.email, description: site.description,
+  url: site.url, telephone: site.phone, description: site.description,
   address: { '@type': 'PostalAddress', streetAddress: 'Yenikent Mah. 44. Sk. No:1', addressLocality: 'Söke', addressRegion: 'Aydın', addressCountry: 'TR' },
   geo: { '@type': 'GeoCoordinates', latitude: site.coordinates.lat, longitude: site.coordinates.lng },
   sameAs: [site.instagram, site.facebook],
@@ -25,13 +26,6 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-P5G88KB4B1"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-P5G88KB4B1');
-    </script>
     <meta name="theme-color" content="#082f52" />
     <meta name="application-name" content={site.name} />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -83,6 +77,7 @@ const schema = {
     <Footer />
     <FloatingActions />
     <ContactModal />
+    <CookieConsent analyticsId="G-P5G88KB4B1" />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined));

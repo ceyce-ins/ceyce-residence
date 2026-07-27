@@ -21,5 +21,13 @@ const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.coordi
       </div>
     </nav>
   </div>
-  <div class="container-site flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/35 sm:flex-row sm:justify-between"><p>© {year} Ceyce Residence. Tüm hakları saklıdır.</p><p>Söke, Aydın</p></div>
+  <div class="container-site flex flex-col gap-5 border-t border-white/10 py-6 text-xs text-white/60 lg:flex-row lg:items-center lg:justify-between">
+    <p>© {year} Ceyce Residence. Tüm hakları saklıdır.</p>
+    <nav class="flex flex-wrap gap-x-5 gap-y-3" aria-label="Yasal bağlantılar">
+      <a href="/gizlilik-aydinlatma-metni/" class="transition hover:text-rust">Gizlilik ve Aydınlatma</a>
+      <a href="/cerez-politikasi/" class="transition hover:text-rust">Çerez Politikası</a>
+      <button type="button" class="cursor-pointer text-left transition hover:text-rust" data-cookie-settings>Çerez Tercihleri</button>
+    </nav>
+    <p>Söke, Aydın</p>
+  </div>
 </footer>

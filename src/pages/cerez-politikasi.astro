@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Cookie, ShieldCheck } from '@lucide/astro';
+import { site } from '../data/site';
+
+const phone = site.phone.replace(/[^+\d]/g, '');
+const landline = site.landline.replace(/[^+\d]/g, '');
+---
+
+<BaseLayout
+  title="Çerez Politikası"
+  description="Ceyce Residence internet sitesinde kullanılan zorunlu kayıtlar ve isteğe bağlı Google Analytics çerezleri hakkında bilgi alın."
+>
+  <header class="relative overflow-hidden bg-cream">
+    <div class="pointer-events-none absolute -top-32 right-[8%] size-80 rounded-full border border-ocean/10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-24 right-[18%] size-24 rounded-full bg-sage/10" aria-hidden="true"></div>
+    <div class="container-site relative py-20 lg:py-28">
+      <div class="mb-7 grid size-14 place-items-center rounded-2xl bg-rust text-white shadow-lg" aria-hidden="true"><Cookie size={27} stroke-width={2.1} /></div>
+      <p class="eyebrow text-ocean">Gizlilik ve şeffaflık</p>
+      <h1 class="display mt-5 max-w-5xl text-5xl leading-[.95] text-ink sm:text-7xl">Çerez Politikası</h1>
+      <p class="mt-7 max-w-2xl text-base leading-8 text-ink/65 sm:text-lg">Hangi teknolojileri, neden ve ne kadar süreyle kullandığımızı; tercihlerinizi nasıl yönetebileceğinizi bu sayfada açıklıyoruz.</p>
+      <p class="mt-5 text-xs font-bold uppercase tracking-[.14em] text-ink/45">Son güncelleme: 27 Temmuz 2026</p>
+    </div>
+  </header>
+
+  <div class="container-site grid gap-12 py-20 lg:grid-cols-[17rem_1fr] lg:py-28">
+    <aside class="lg:sticky lg:top-32 lg:self-start">
+      <nav class="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm" aria-label="Çerez politikası bölümleri">
+        <p class="eyebrow text-rust">Bu sayfada</p>
+        <div class="mt-4 grid gap-2 text-sm font-semibold">
+          <a href="#kapsam" class="rounded-xl px-3 py-2 transition hover:bg-cream hover:text-ocean">Kapsam</a>
+          <a href="#kullanilan-teknolojiler" class="rounded-xl px-3 py-2 transition hover:bg-cream hover:text-ocean">Kullanılan teknolojiler</a>
+          <a href="#tercih-yonetimi" class="rounded-xl px-3 py-2 transition hover:bg-cream hover:text-ocean">Tercih yönetimi</a>
+          <a href="#iletisim" class="rounded-xl px-3 py-2 transition hover:bg-cream hover:text-ocean">İletişim</a>
+        </div>
+      </nav>
+    </aside>
+
+    <article class="min-w-0 space-y-12">
+      <section id="kapsam" class="scroll-mt-32">
+        <p class="eyebrow text-ocean">01 · Kapsam</p>
+        <h2 class="display mt-4 text-4xl sm:text-5xl">Çerez ve benzeri teknolojiler nedir?</h2>
+        <div class="mt-6 space-y-5 text-base leading-8 text-ink/70">
+          <p>Çerezler ve tarayıcı depolama alanları, bir internet sitesinin tercihleri hatırlaması veya kullanım istatistikleri oluşturması için kullanılan küçük veri kayıtlarıdır.</p>
+          <p>Ceyce Residence bu sitede yalnızca rıza tercihinizi hatırlamak için zorunlu bir tarayıcı kaydı kullanır. Google Analytics etiketi ve analitik çerezleri, siz açıkça kabul etmeden yüklenmez.</p>
+        </div>
+      </section>
+
+      <section id="kullanilan-teknolojiler" class="scroll-mt-32">
+        <p class="eyebrow text-ocean">02 · Kullanılan teknolojiler</p>
+        <h2 class="display mt-4 text-4xl sm:text-5xl">Açık ve sınırlı kullanım.</h2>
+        <div class="mt-7 overflow-x-auto rounded-2xl border border-ink/10 bg-white shadow-sm">
+          <table class="w-full min-w-[46rem] border-collapse text-left text-sm">
+            <thead class="bg-ink text-white">
+              <tr>
+                <th class="px-5 py-4 font-bold">Kayıt</th>
+                <th class="px-5 py-4 font-bold">Sağlayıcı / kategori</th>
+                <th class="px-5 py-4 font-bold">Amaç</th>
+                <th class="px-5 py-4 font-bold">Süre</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink/10">
+              <tr>
+                <td class="px-5 py-5 font-mono text-xs font-bold text-ocean">ceyce_consent_v1</td>
+                <td class="px-5 py-5">Ceyce Residence<br /><span class="text-ink/55">Zorunlu · localStorage</span></td>
+                <td class="px-5 py-5 leading-6 text-ink/65">Kabul/ret tercihinizi hatırlamak ve aynı soruyu her sayfada tekrar sormamak.</td>
+                <td class="px-5 py-5">180 gün</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-5 font-mono text-xs font-bold text-ocean">_ga</td>
+                <td class="px-5 py-5">Google Analytics<br /><span class="text-ink/55">İsteğe bağlı · analitik</span></td>
+                <td class="px-5 py-5 leading-6 text-ink/65">Tekil kullanıcıları ayırt ederek toplu ziyaret istatistikleri oluşturmak.</td>
+                <td class="px-5 py-5">Varsayılan 2 yıl*</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-5 font-mono text-xs font-bold text-ocean">_ga_&lt;container-id&gt;</td>
+                <td class="px-5 py-5">Google Analytics<br /><span class="text-ink/55">İsteğe bağlı · analitik</span></td>
+                <td class="px-5 py-5 leading-6 text-ink/65">Oturum durumunu korumak ve toplu kullanım ölçümü yapmak.</td>
+                <td class="px-5 py-5">Varsayılan 2 yıl*</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-xs leading-6 text-ink/55">
+          * Tarayıcıların birinci taraf çerezleri için uyguladığı daha kısa süre sınırları geçerli olabilir. Analitik kayıtlar yalnızca onayınızdan sonra oluşur.
+          Google’ın Analytics kapsamında verileri nasıl kullandığına ilişkin güncel bilgiye
+          <a
+            href="https://support.google.com/analytics/answer/11593727?hl=tr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-ocean underline decoration-ocean/30 underline-offset-4 transition-colors hover:text-rust"
+          >
+            Google Analytics veri toplama açıklamasından
+          </a>
+          ulaşabilirsiniz.
+        </p>
+      </section>
+
+      <section id="tercih-yonetimi" class="scroll-mt-32">
+        <p class="eyebrow text-ocean">03 · Tercih yönetimi</p>
+        <h2 class="display mt-4 text-4xl sm:text-5xl">Kararınızı dilediğiniz zaman değiştirin.</h2>
+        <div class="mt-7 rounded-3xl border border-ocean/15 bg-cream p-6 sm:p-8">
+          <div class="flex items-start gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ocean text-white" aria-hidden="true"><ShieldCheck size={21} stroke-width={2.2} /></span>
+            <div>
+              <p class="leading-8 text-ink/70">Sayfanın altındaki “Çerez Tercihleri” bağlantısını kullanarak analitik ölçümü açabilir veya kapatabilirsiniz. Rızanızı geri çektiğinizde Analytics devre dışı bırakılır ve bu alana ait birinci taraf <code class="rounded bg-white px-1.5 py-1 text-sm">_ga</code> çerezleri silinmeye çalışılır.</p>
+              <button type="button" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-ocean px-6 text-sm font-bold text-white transition hover:bg-ink" data-cookie-settings>Çerez tercihlerini aç</button>
+            </div>
+          </div>
+        </div>
+        <p class="mt-6 leading-8 text-ink/70">Ayrıca tarayıcı ayarlarınız üzerinden çerezleri silebilir veya engelleyebilirsiniz. Tüm çerezleri engellemeniz sitenin tercih seçiminizi hatırlayamamasına neden olabilir.</p>
+      </section>
+
+      <section id="iletisim" class="scroll-mt-32">
+        <p class="eyebrow text-ocean">04 · İletişim</p>
+        <h2 class="display mt-4 text-4xl sm:text-5xl">Sorularınız için buradayız.</h2>
+        <div class="mt-7 rounded-3xl bg-ink p-7 text-white sm:p-9">
+          <p class="max-w-2xl leading-8 text-white/75">Çerez uygulamalarımız ve kişisel verilerinizle ilgili sorularınızı bize iletebilirsiniz.</p>
+          <div class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <a href={`tel:${phone}`} class="font-bold transition hover:text-rust">Cep: {site.phone}</a>
+            <a href={`tel:${landline}`} class="font-bold transition hover:text-rust">Sabit: {site.landline}</a>
+            <p class="text-white/70 sm:col-span-2">{site.address}</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

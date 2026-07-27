@@ -5,7 +5,6 @@ export const site = {
   url: 'https://ceyce.com.tr',
   phone: '+90 (532) 791 38 36',
   landline: '+90 (256) 511 15 15',
-  email: 'info@ceyce.com.tr',
   address: 'Yenikent Mah. 44. Sk. No:1, Söke / Aydın',
   coordinates: { lat: 37.768206, lng: 27.39155 },
   instagram: 'https://www.instagram.com/ceyceresidence/',
