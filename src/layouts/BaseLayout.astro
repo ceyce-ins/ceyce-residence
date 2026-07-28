@@ -14,7 +14,7 @@ const socialImage = new URL(image, site.url);
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
 const isHome = Astro.url.pathname === '/';
 const schema = {
-  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name,
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, legalName: site.legalName,
   url: site.url, telephone: site.phone, description: site.description,
   address: { '@type': 'PostalAddress', streetAddress: 'Yenikent Mah. 44. Sk. No:1', addressLocality: 'Söke', addressRegion: 'Aydın', addressCountry: 'TR' },
   geo: { '@type': 'GeoCoordinates', latitude: site.coordinates.lat, longitude: site.coordinates.lng },

@@ -1,5 +1,6 @@
 export const site = {
   name: 'Ceyce Residence',
+  legalName: 'CEYCE İNŞAAT TURZ. GIDA TARIM SAN. VE TİC. LTD. ŞTİ.',
   tagline: "Söke’deki güvenli ve konforlu eviniz",
   description: 'Söke’de üniversiteye yakın, güvenli ve konforlu konaklama imkânı; merkezi konum, modern yaşam alanları ve öğrenci dostu hizmetler.',
   url: 'https://ceyce.com.tr',
